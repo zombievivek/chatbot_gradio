@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Chatbot | Powered by CodeLlama</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <i class="fa-solid fa-robot"></i>
+      <span>AI<span class="accent">Chat</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#chatbot">Chat</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <div class="nav-status">
+      <span class="status-dot"></span>
+      <span id="status-text">Connecting...</span>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fa-solid fa-microchip"></i> Powered by CodeLlama 7B
+      </div>
+      <h1>Your Personal <span class="accent">AI Assistant</span></h1>
+      <p>Ask me anything — coding, general knowledge, creative writing, math, and more. Powered by Meta's CodeLlama running on Hugging Face.</p>
+      <div class="hero-buttons">
+        <a href="#chatbot" class="btn-primary">
+          <i class="fa-solid fa-comments"></i> Start Chatting
+        </a>
+        <a href="https://github.com/YOUR_USERNAME/chatbot-project" 
+           class="btn-secondary" target="_blank">
+          <i class="fa-brands fa-github"></i> View on GitHub
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-card card1">
+        <i class="fa-solid fa-code"></i>
+        <span>Write Code</span>
+      </div>
+      <div class="floating-card card2">
+        <i class="fa-solid fa-bug"></i>
+        <span>Debug Errors</span>
+      </div>
+      <div class="floating-card card3">
+        <i class="fa-solid fa-brain"></i>
+        <span>Explain Concepts</span>
+      </div>
+      <div class="floating-card card4">
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Data Science</span>
+      </div>
+      <div class="robot-circle">
+        <i class="fa-solid fa-robot"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="features" id="features">
+    <div class="section-header">
+      <h2>What Can I <span class="accent">Help With?</span></h2>
+      <p>Powered by a 7 billion parameter AI model trained on massive datasets</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-brands fa-python"></i></div>
+        <h3>Python & Programming</h3>
+        <p>Write functions, fix bugs, explain concepts in any programming language</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-database"></i></div>
+        <h3>Data Science & ML</h3>
+        <p>Pandas, NumPy, Scikit-learn, TensorFlow — get expert guidance</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-lightbulb"></i></div>
+        <h3>General Knowledge</h3>
+        <p>Ask about science, history, math, concepts — anything you're curious about</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-pen-fancy"></i></div>
+        <h3>Creative Writing</h3>
+        <p>Essays, stories, emails, summaries — let AI help you write better</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-calculator"></i></div>
+        <h3>Math & Logic</h3>
+        <p>Solve equations, explain logic problems, step by step solutions</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+        <h3>Code Review</h3>
+        <p>Paste your code and get suggestions to improve quality and performance</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHATBOT SECTION -->
+  <section class="chat-section" id="chatbot">
+    <div class="section-header">
+      <h2>Chat with <span class="accent">AI</span></h2>
+      <p>Type your question below and get instant answers</p>
+    </div>
+
+    <div class="chat-container">
+
+      <!-- Sidebar -->
+      <div class="chat-sidebar">
+        <div class="sidebar-title">
+          <i class="fa-solid fa-clock-rotate-left"></i> Quick Prompts
+        </div>
+        <div class="quick-prompts">
+          <button class="prompt-btn" onclick="usePrompt('Write a Python function to reverse a string')">
+            🐍 Reverse a string in Python
+          </button>
+          <button class="prompt-btn" onclick="usePrompt('Explain machine learning in simple terms')">
+            🤖 What is Machine Learning?
+          </button>
+          <button class="prompt-btn" onclick="usePrompt('Write a SQL query to find duplicate records')">
+            🗄️ SQL duplicate records
+          </button>
+          <button class="prompt-btn" onclick="usePrompt('How to handle missing values in Pandas?')">
+            📊 Pandas missing values
+          </button>
+          <button class="prompt-btn" onclick="usePrompt('Explain recursion with a simple example')">
+            🔄 Explain recursion
+          </button>
+          <button class="prompt-btn" onclick="usePrompt('Write a binary search algorithm in Python')">
+            🔍 Binary search algorithm
+          </button>
+        </div>
+        <div class="sidebar-info">
+          <div class="info-row">
+            <span>Model</span>
+            <span class="info-val">CodeLlama 7B</span>
+          </div>
+          <div class="info-row">
+            <span>Backend</span>
+            <span class="info-val">Hugging Face</span>
+          </div>
+          <div class="info-row">
+            <span>Status</span>
+            <span class="info-val" id="sidebar-status">Checking...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Window -->
+      <div class="chat-window">
+        <div class="chat-header">
+          <div class="chat-header-left">
+            <div class="avatar-circle">
+              <i class="fa-solid fa-robot"></i>
+            </div>
+            <div>
+              <div class="chat-name">AI Assistant</div>
+              <div class="chat-model">CodeLlama 7B • General AI</div>
+            </div>
+          </div>
+          <button class="clear-btn" onclick="clearChat()">
+            <i class="fa-solid fa-trash"></i> Clear
+          </button>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+          <!-- Welcome message -->
+          <div class="message bot-message">
+            <div class="message-avatar"><i class="fa-solid fa-robot"></i></div>
+            <div class="message-content">
+              <div class="message-bubble">
+                👋 Hello! I'm your AI Assistant powered by <strong>CodeLlama 7B</strong>.<br><br>
+                I can help you with:<br>
+                • 🐍 Programming & Coding<br>
+                • 📊 Data Science & ML<br>
+                • 💡 General Questions<br>
+                • ✍️ Writing & Explanations<br><br>
+                What would you like to know?
+              </div>
+              <div class="message-time">Just now</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat-input-area">
+          <div class="input-row">
+            <textarea 
+              id="user-input" 
+              placeholder="Ask me anything... (Press Enter to send, Shift+Enter for new line)"
+              rows="1"
+            ></textarea>
+            <button id="send-btn" onclick="sendMessage()">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+          <div class="input-hint">
+            <i class="fa-solid fa-circle-info"></i>
+            Connect your Colab backend first — paste the URL in js/config.js
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="about" id="about">
+    <div class="about-content">
+      <h2>About This <span class="accent">Project</span></h2>
+      <p>This chatbot is built as an open-source project using free tools only.</p>
+      <div class="tech-stack">
+        <div class="tech-item"><i class="fa-brands fa-html5"></i><span>HTML5</span></div>
+        <div class="tech-item"><i class="fa-brands fa-css3-alt"></i><span>CSS3</span></div>
+        <div class="tech-item"><i class="fa-brands fa-js"></i><span>JavaScript</span></div>
+        <div class="tech-item"><i class="fa-brands fa-python"></i><span>Python</span></div>
+        <div class="tech-item"><i class="fa-brands fa-github"></i><span>GitHub</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>Built with ❤️ using CodeLlama 7B + Hugging Face + GitHub Pages</p>
+    <p>
+      <a href="https://github.com/YOUR_USERNAME/chatbot-project" target="_blank">
+        <i class="fa-brands fa-github"></i> GitHub
+      </a>
+    </p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>
